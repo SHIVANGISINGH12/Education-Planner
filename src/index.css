@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  border: 1px solid black;
+  min-height: 100%;
+  min-width: 100vw;
+  overflow: hidden;
+  font-family: "Roboto Slab", serif;
+  background-color: rgb(231, 165, 12);
+}
+
+#root {
+  min-height: 100vh;
+  padding: 1rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
