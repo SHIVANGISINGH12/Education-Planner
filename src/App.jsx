@@ -20,13 +20,15 @@ function App() {
   }
 
   function addToList() {
-    let id = Date.now();
-    setListofTasks((listOfTasks) => [
-      ...listOfTasks,
-      { id, inputSubject, inputHours },
-    ]);
-    setInputSubject("");
-    setInputHours("");
+    if (inputHours != "" && inputSubject != "") {
+      let id = Date.now();
+      setListofTasks((listOfTasks) => [
+        ...listOfTasks,
+        { id, inputSubject, inputHours },
+      ]);
+      setInputSubject("");
+      setInputHours("");
+    }
   }
 
   function increment(id) {
