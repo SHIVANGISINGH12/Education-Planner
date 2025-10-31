@@ -4,10 +4,13 @@ import "./App.css";
 function App() {
   const [inputSubject, setInputSubject] = useState("");
   const [inputHours, setInputHours] = useState("");
-  const [listOfTasks, setListofTasks] = useState([]);
+  const [listOfTasks, setListofTasks] = useState(
+    JSON.parse(localStorage.getItem("list")) || []
+  );
 
   useEffect(() => {
     console.log("updated array: ", listOfTasks);
+    localStorage.setItem("list", JSON.stringify(listOfTasks));
   }, [listOfTasks]);
 
   function handleSubjectInput(e) {
@@ -29,6 +32,11 @@ function App() {
       setInputSubject("");
       setInputHours("");
     }
+  }
+
+  function clearList() {
+    localStorage.clear();
+    setListofTasks([]);
   }
 
   function increment(id) {
@@ -71,13 +79,16 @@ function App() {
         <button className="add" onClick={addToList}>
           Add
         </button>
+        <button className="clear" onClick={clearList}>
+          Clear
+        </button>
       </div>
       <div className="outputContainer">
         {listOfTasks.map((task) => (
           <div className="row" key={task.id}>
-            <p key={task.id}>{task.inputSubject}</p>
-            <p key={task.id}>{task.inputHours}</p>
-            <div className="btnRows" key={task.id}>
+            <p >{task.inputSubject}</p>
+            <p >{task.inputHours}</p>
+            <div className="btnRows" >
               <button className="plus" onClick={() => increment(task.id)}>
                 +
               </button>
