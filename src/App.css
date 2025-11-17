@@ -82,9 +82,9 @@ input {
 
 .plus,
 .minus {
-  height: 22px;
-  width: 22px;
-  font-size: 22px;
+  height: 24px;
+  width: 24px;
+  font-size: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -92,6 +92,7 @@ input {
   border: none;
   color: white;
   cursor: pointer;
+  transition: border .3s;
 }
 
 .plus {
@@ -100,4 +101,8 @@ input {
 
 .minus {
   background-color: rgba(255, 0, 0, 0.924);
+}
+
+.plus:hover, .minus:hover{
+border: 1px solid whitesmoke;
 }
